@@ -1,0 +1,225 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-cinzel);
+  --font-body: var(--font-alegreya);
+}
+
+@theme {
+  --color-ink-950: #0f0d0a;
+  --color-ink-900: #15120e;
+  --color-ink-850: #1a1611;
+  --color-ink-800: #211c15;
+  --color-ink-750: #292218;
+  --color-ink-700: #332b1f;
+
+  --color-line: #3a3122;
+  --color-line-soft: #2c2519;
+
+  --color-parch-100: #f0e7d3;
+  --color-parch-200: #e5d9bf;
+  --color-parch-300: #d0c2a2;
+  --color-parch-400: #b3a284;
+  --color-parch-500: #97876a;
+
+  --color-gold-200: #f6dfa4;
+  --color-gold-300: #f0c96b;
+  --color-gold-400: #e3b34e;
+  --color-gold-500: #d09a33;
+  --color-gold-600: #a87722;
+  --color-gold-700: #7d5717;
+
+  --color-arcane-300: #8fd0c2;
+  --color-arcane-400: #6cb7a7;
+  --color-arcane-500: #479484;
+  --color-arcane-600: #35756a;
+
+  --color-ember-300: #ecac83;
+  --color-ember-400: #d97b45;
+  --color-ember-500: #c05f2a;
+
+  --color-blood-300: #e39385;
+  --color-blood-400: #cf5f49;
+  --color-blood-500: #b64836;
+  --color-blood-600: #93352a;
+
+  --color-moss-300: #b7cf8d;
+  --color-moss-400: #93b364;
+  --color-moss-500: #77964c;
+
+  --color-storm-300: #a9c2dc;
+  --color-storm-400: #85a5c6;
+  --color-storm-500: #6b8cae;
+
+  --color-orchid-300: #c9a6d8;
+  --color-orchid-400: #b78ec9;
+  --color-orchid-500: #a678b8;
+
+  --color-bone-300: #d8cdb8;
+  --color-bone-500: #a4947a;
+}
+
+@layer base {
+  html {
+    scrollbar-color: #3a3122 #15120e;
+  }
+
+  body {
+    font-family: var(--font-alegreya), "Segoe UI", sans-serif;
+    background-color: var(--color-ink-950);
+    color: var(--color-parch-100);
+    -webkit-font-smoothing: antialiased;
+    background-image:
+      radial-gradient(1100px 700px at 88% -12%, rgb(208 154 51 / 0.08), transparent 62%),
+      radial-gradient(900px 650px at -12% 108%, rgb(71 148 132 / 0.07), transparent 60%),
+      radial-gradient(700px 500px at 55% 115%, rgb(182 72 54 / 0.05), transparent 60%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background: rgb(208 154 51 / 0.35);
+  }
+
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-cinzel), Georgia, serif;
+  }
+
+  .anim-fade-up {
+    animation: fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .anim-pop {
+    animation: dice-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+
+  .anim-flicker {
+    animation: dice-flicker 0.09s steps(2) infinite;
+  }
+
+  .anim-toast {
+    animation: toast-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .anim-scale-in {
+    animation: scale-in 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .anim-glow-gold {
+    animation: glow-gold 1.6s ease-in-out infinite;
+  }
+
+  .rune-card {
+    position: relative;
+  }
+  .rune-card::before,
+  .rune-card::after {
+    content: "";
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+  .rune-card::before {
+    top: -1px;
+    left: -1px;
+    border-top: 1.5px solid var(--color-gold-500);
+    border-left: 1.5px solid var(--color-gold-500);
+  }
+  .rune-card::after {
+    bottom: -1px;
+    right: -1px;
+    border-bottom: 1.5px solid var(--color-gold-500);
+    border-right: 1.5px solid var(--color-gold-500);
+  }
+  .rune-card:hover::before,
+  .rune-card:hover::after {
+    opacity: 0.9;
+  }
+
+  .text-shadow-ember {
+    text-shadow: 0 0 24px rgb(208 154 51 / 0.35);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dice-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.5) rotate(-8deg);
+  }
+  70% {
+    transform: scale(1.08) rotate(2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes dice-flicker {
+  0% {
+    opacity: 0.55;
+    transform: translateY(-1px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(1px);
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes glow-gold {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(208 154 51 / 0);
+  }
+  50% {
+    box-shadow: 0 0 22px 2px rgb(208 154 51 / 0.45);
+  }
+}
